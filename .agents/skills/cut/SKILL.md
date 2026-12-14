@@ -24,8 +24,8 @@ The inventory is the skeleton's checklist, never a build order; a row no slice e
 
 ## How slices are ordered
 
-- **Mark each risk structural or local.** Structural: an unresolved decision about an inventory element. Local: something that can be fixed in place later (one screen, one export).
-- **Simplicity first, structural pulled forward.** Order slices easiest-first, then move ahead any slice carrying an unresolved structural risk, and say on the slice why it moved. Local risks stay where they fall.
+- **Mark each open decision a one-way or two-way door.** One-way door: an undecided question about an inventory element, so reversing it means redoing the slices built on it. Two-way door: fixable in place later (one screen, one export).
+- **Simplicity first, one-way doors pulled forward.** Order slices easiest-first, then move ahead any slice carrying an open one-way door, and say on the slice why it moved. Two-way doors stay where they fall.
 - **External dependencies are isolated, not waited on.** Knowing an integration is possible is enough to cut the slice; its details go behind a boundary and work continues against the mock.
 - **Builds-on edges point one way.** An edge records what a slice genuinely needs, not the slice that happens to precede it, so slices with no edge between them can run at once. Two slices that each build on the other are one slice.
 
@@ -35,11 +35,11 @@ The inventory is the skeleton's checklist, never a build order; a row no slice e
 2. **Take the inventory.** Name every structural element and its thinnest real form.
 3. **Cut the skeleton.** The thinnest deployed path that touches every inventory row for real. Write its promise.
 4. **Cut the rest.** One slice per journey, until every path a user takes in the source lands in exactly one slice. Write each promise; a promise that can't be written honestly reshapes the slice until it can.
-5. **Order.** Mark each slice's risk, sort easiest-first, pull structural forward, write the reason on the slice.
-6. **Review.** Present the inventory, then the slices as a numbered list — id, name, promise, builds-on, risk mark, order reason — and ask whether a row is missing, a promise is dishonest, a slice is horizontal, or an edge or the order is wrong. Iterate until the user approves. This is the one turn the skill waits on, and it is the cheap one: a page read now against a wrong skeleton and every slice cut on top of it.
+5. **Order.** Mark each slice's open decisions, sort easiest-first, pull one-way doors forward, write the reason on the slice.
+6. **Review.** Present the inventory, then the slices as a numbered list — id, name, promise, builds-on, door mark, order reason — and ask whether a row is missing, a promise is dishonest, a slice is horizontal, or an edge or the order is wrong. Iterate until the user approves. This is the one turn the skill waits on, and it is the cheap one: a page read now against a wrong skeleton and every slice cut on top of it.
 7. **Publish.** Follow Publishing below.
 
-**Done when:** every structural element is named in the inventory and touched for real by the skeleton; every path in the source lands in exactly one slice; every promise reads "after this slice, a user can ___"; the skeleton builds on nothing and every later slice builds only on slices before it; every structural risk sits ahead of every slice that depends on it; the user has approved; every slice is published, the skeleton first, and its link or path reported.
+**Done when:** every structural element is named in the inventory and touched for real by the skeleton; every path in the source lands in exactly one slice; every promise reads "after this slice, a user can ___"; the skeleton builds on nothing and every later slice builds only on slices before it; every open one-way door sits ahead of every slice built on it; the user has approved; every slice is published, the skeleton first, and its link or path reported.
 
 ## Publishing
 
@@ -52,7 +52,7 @@ Each slice is what `wayfinder` charts from, in a fresh session: the promise is i
 
 **Promise:** After this slice, a user can <___> with sample data.
 **Builds on:** <slice-id>, <slice-id>
-**Risk:** structural — <why, and why it sits here>
+**Open decision:** one-way door — <what's undecided, and why it sits here>
 
 ## Journey
 1. <step, in the user's words>
@@ -66,6 +66,6 @@ Each slice is what `wayfinder` charts from, in a fresh session: the promise is i
 - <external dependency> — behind <boundary name>; sample data: <what>
 ```
 
-The skeleton omits the Builds on line. A slice with nothing to mock omits that section.
+The skeleton omits the Builds on line. A slice with no open decision omits that line; one with nothing to mock omits that section.
 
 Close with every slice's link or path, in order.
