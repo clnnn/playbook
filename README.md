@@ -24,12 +24,15 @@ apm install clnnn/playbook
 
 ## Developing the playbook
 
-The playbook's own skills live in `.apm/skills/`. Third-party skills are declared in `apm.yml` and pinned in `apm.lock.yaml`. `.claude/skills/` and `.agents/skills/` are generated from both: don't edit them by hand.
+The playbook's own skills live in `.apm/skills/`. Third-party skills are declared in `apm.yml` and pinned in `apm.lock.yaml`. `.claude/skills/` and `.agents/skills/` are generated from both and gitignored.
+
+A fresh clone has no skills until you deploy them (the devcontainer does this on creation):
+```sh
+apm install --frozen --target claude,agent-skills
+```
 
 After editing a skill or `apm.yml`, redeploy and check:
 ```sh
 apm install --target claude,agent-skills
 apm audit --ci
 ```
-
-Commit the generated folders together with the source change.

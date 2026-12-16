@@ -12,6 +12,6 @@ curl -fsSL https://aka.ms/apm-unix | sh -s -- "@v${APM_VERSION}"
 
 echo "apm installed: $("$HOME/.local/bin/apm" --version)"
 
-# The deployed skills are committed, so nothing needs installing here. This
-# only confirms the checkout still matches apm.lock.yaml.
+# The deployed skills are gitignored, so a fresh checkout has none. Deploy
+# exactly what apm.lock.yaml records.
 "$HOME/.local/bin/apm" install --frozen --target claude,agent-skills
