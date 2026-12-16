@@ -1,0 +1,47 @@
+name: playbook
+version: 0.1.0
+description: Skills for AI-first app development, from framing the problem to shipping it.
+author: clnnn
+license: MIT
+# No `targets:` on purpose: a published package's targets limit which harnesses
+# its consumers get it for. In this repo, install with `--target claude,agent-skills`.
+includes: auto
+dependencies:
+  apm:
+    - git: mattpocock/skills
+      skills:
+        - engineering/ask-matt
+        - engineering/code-review
+        - engineering/codebase-design
+        - engineering/diagnosing-bugs
+        - engineering/domain-modeling
+        - engineering/grill-with-docs
+        - engineering/implement
+        - engineering/implement-spec
+        - engineering/improve-codebase-architecture
+        - engineering/pr
+        - engineering/prototype
+        - engineering/research
+        - engineering/retro
+        - engineering/setup-matt-pocock-skills
+        - engineering/tdd
+        - engineering/to-spec
+        - engineering/to-tickets
+        - engineering/triage
+        - engineering/wayfinder
+        - engineering/wizard
+        - productivity/grill-me
+        - productivity/grilling
+        - productivity/handoff
+        - productivity/teach
+        - productivity/to-questionnaire
+        - productivity/wait-what
+        - productivity/writing-for-agents
+    # Single skills out of Cursor's plugins, installed as plain skill bundles
+    # (the plugins themselves also carry agents and Copilot-only packaging).
+    - git: cursor/plugins
+      path: pstack/skills/create-verification-skill
+    - git: cursor/plugins
+      path: pstack/skills/maintain-verification-skill
+    - git: cursor/plugins
+      path: cursor-team-kit/skills/pr-review-canvas

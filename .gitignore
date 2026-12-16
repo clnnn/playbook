@@ -43,3 +43,11 @@ Thumbs.db
 
 # playwright-cli session output (snapshots, screenshots)
 .playwright-cli/
+
+
+# APM dependencies
+apm_modules/
+
+# Skills deployed by `apm install`; the source is .apm/ and apm.yml
+/.agents/skills/
+/.claude/skills/
