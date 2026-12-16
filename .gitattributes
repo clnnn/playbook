@@ -92,7 +92,6 @@
 /.agents/skills/tdd/agents/openai.yaml linguist-generated
 /.agents/skills/tdd/mocking.md linguist-generated
 /.agents/skills/tdd/tests.md linguist-generated
-/.agents/skills/teach/GLOSSARY-FORMAT.md linguist-generated
 /.agents/skills/teach/LEARNING-RECORD-FORMAT.md linguist-generated
 /.agents/skills/teach/LICENSE linguist-generated
 /.agents/skills/teach/MISSION-FORMAT.md linguist-generated
@@ -220,7 +219,6 @@
 /.claude/skills/tdd/agents/openai.yaml linguist-generated
 /.claude/skills/tdd/mocking.md linguist-generated
 /.claude/skills/tdd/tests.md linguist-generated
-/.claude/skills/teach/GLOSSARY-FORMAT.md linguist-generated
 /.claude/skills/teach/LEARNING-RECORD-FORMAT.md linguist-generated
 /.claude/skills/teach/LICENSE linguist-generated
 /.claude/skills/teach/MISSION-FORMAT.md linguist-generated

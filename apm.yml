@@ -8,10 +8,7 @@ license: MIT
 includes: auto
 dependencies:
   apm:
-    # Pinned to the commit the previously vendored copies came from.
-    # Drop `ref:` and run `apm update` to move to upstream HEAD.
     - git: mattpocock/skills
-      ref: d65391149dbb5fe76478e76fa8d5122b2aa5a70e
       skills:
         - engineering/ask-matt
         - engineering/code-review
