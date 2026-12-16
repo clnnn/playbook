@@ -43,3 +43,7 @@ Thumbs.db
 
 # playwright-cli session output (snapshots, screenshots)
 .playwright-cli/
+
+
+# APM dependencies
+apm_modules/
